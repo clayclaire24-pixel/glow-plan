@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ GLOW PLAN — Beauty Shorts Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Design Tokens ─────────────────────────── */
+    :root {
+      --bg:           #080808;
+      --surface-1:    #111111;
+      --surface-2:    #1a1a1a;
+      --surface-3:    #222222;
+      --accent:       #C9956F;
+      --accent-dim:   #8B5E46;
+      --accent-light: #E8C4B0;
+      --text-1:       #F0EBE3;
+      --text-2:       #A89F96;
+      --text-3:       #5C5550;
+      --border:       #2a2a2a;
+      --green:        #5DBD8C;
+      --radius:       12px;
+      --radius-lg:    20px;
+    }
+
+    /* ─── Reset & Base ───────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-1);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 400; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ─── Header ─────────────────────────────────── */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      background: rgba(8, 8, 8, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--accent-light);
+      letter-spacing: 0.05em;
+    }
+    .logo span { color: var(--text-3); font-size: 12px; font-family: 'Inter', sans-serif; font-weight: 300; letter-spacing: 0.1em; margin-left: 10px; }
+
+    .header-badge {
+      font-size: 11px;
+      color: var(--text-3);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* ─── Hero / Search ──────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 64px 32px 48px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4vw, 48px);
+      color: var(--text-1);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-2);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 12px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .search-input {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-1);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input::placeholder { color: var(--text-3); }
+    .search-input:focus { border-color: var(--accent-dim); }
+
+    .btn-analyze {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 14px 28px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-analyze:hover { background: #B8844C; }
+    .btn-analyze:active { transform: scale(0.98); }
+    .btn-analyze:disabled { background: var(--text-3); cursor: not-allowed; }
+
+    .search-hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-3);
+    }
+    .hint-tag {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px 10px;
+      margin: 3px 4px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .hint-tag:hover { border-color: var(--accent-dim); color: var(--accent-light); }
+
+    /* ─── Loading ────────────────────────────────── */
+    #loading {
+      display: none;
+      text-align: center;
+      padding: 80px 32px;
+    }
+    .loading-ring {
+      width: 48px;
+      height: 48px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-steps { list-style: none; margin-top: 20px; }
+    .loading-steps li {
+      color: var(--text-3);
+      font-size: 13px;
+      padding: 4px 0;
+      transition: color 0.3s;
+    }
+    .loading-steps li.active { color: var(--accent-light); }
+    .loading-steps li.done { color: var(--green); }
+
+    /* ─── Error Banner ───────────────────────────── */
+    #error-banner {
+      display: none;
+      max-width: 640px;
+      margin: 0 auto 32px;
+      background: #1f0a0a;
+      border: 1px solid #4a1a1a;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      color: #e88;
+      font-size: 13px;
+    }
+
+    /* ─── Results Section ────────────────────────── */
+    #results { display: none; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 32px;
+      margin-bottom: 24px;
+    }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .section-divider {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── Video Grid ─────────────────────────────── */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 0 32px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 900px) { .video-grid { grid-template-columns: 1fr; } }
+
+    .video-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .video-card:hover { border-color: var(--accent-dim); }
+
+    .video-rank {
+      padding: 14px 16px 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rank-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rank-label { font-size: 11px; color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .video-embed-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 */
+      background: var(--surface-3);
+    }
+    .video-embed-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .video-thumbnail-fallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+    }
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .play-overlay:hover { background: rgba(0,0,0,0.1); }
+    .play-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(201, 149, 111, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .play-btn svg { fill: #fff; width: 22px; height: 22px; }
+
+    .video-meta {
+      padding: 14px 16px 6px;
+    }
+    .video-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-1);
+      margin-bottom: 8px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .video-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--text-3);
+      flex-wrap: wrap;
+    }
+    .stat { display: flex; align-items: center; gap: 4px; }
+    .stat-views { color: var(--accent-light); font-weight: 600; }
+
+    .video-analysis {
+      margin: 12px 16px 16px;
+      background: var(--surface-3);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .analysis-label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .transcript-preview {
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.6;
+      font-style: italic;
+    }
+    .video-actions {
+      padding: 0 16px 16px;
+      display: flex;
+      gap: 8px;
+    }
+    .btn-sm {
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+    }
+    .btn-sm:hover { border-color: var(--accent-dim); color: var(--accent-light); }
+
+    /* ─── No Results Card ────────────────────────── */
+    .no-results-card {
+      background: var(--surface-1);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--text-3);
+      font-size: 13px;
+    }
+
+    /* ─── Content Plan ───────────────────────────── */
+    .plan-section {
+      margin: 0 32px 48px;
+    }
+
+    .plan-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .plan-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 24px 28px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .plan-title { font-size: 22px; color: var(--text-1); }
+    .plan-subtitle { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+
+    .strategy-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--accent-dim);
+      color: var(--accent-light);
+      background: rgba(201, 149, 111, 0.08);
+    }
+
+    /* ─── Hooks Panel ────────────────────────────── */
+    .hooks-panel {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 700px) { .hooks-panel { grid-template-columns: 1fr; } }
+
+    .hook-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .hook-type {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .hook-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text-1);
+      line-height: 1.7;
+    }
+
+    /* ─── Script Cuts ────────────────────────────── */
+    .cuts-wrapper { padding: 24px 28px; border-bottom: 1px solid var(--border); }
+    .cuts-title {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .cut {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cut:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .cut-number-col { text-align: center; }
+    .cut-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-light);
+      margin: 0 auto 6px;
+    }
+    .cut-timecode {
+      font-size: 10px;
+      color: var(--text-3);
+      text-align: center;
+    }
+
+    .cut-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .cut-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .cut-row:last-child { margin-bottom: 0; }
+
+    .cut-tag {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      min-width: 52px;
+      text-align: center;
+      height: 20px;
+      margin-top: 2px;
+    }
+    .tag-visual { background: rgba(93, 189, 140, 0.15); color: #5DBD8C; }
+    .tag-audio  { background: rgba(201, 149, 111, 0.15); color: var(--accent-light); }
+    .tag-edit   { background: rgba(120, 120, 255, 0.12); color: #9999ee; }
+
+    .cut-content {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+    .cut-content.audio-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--text-1);
+      font-size: 14px;
+    }
+
+    /* ─── Shooting Notes ─────────────────────────── */
+    .shooting-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 700px) { .shooting-panel { grid-template-columns: 1fr; } }
+
+    .shooting-col {
+      padding: 24px 28px;
+    }
+    .shooting-col + .shooting-col { border-left: 1px solid var(--border); }
+    .shooting-col-title {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .detail-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .detail-label {
+      color: var(--text-3);
+      min-width: 70px;
+      font-size: 11px;
+      padding-top: 1px;
+    }
+    .detail-value { color: var(--text-2); line-height: 1.5; }
+
+    .bullet-list { list-style: none; }
+    .bullet-list li {
+      font-size: 13px;
+      color: var(--text-2);
+      padding: 4px 0;
+      padding-left: 16px;
+      position: relative;
+    }
+    .bullet-list li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--accent-dim);
+    }
+
+    /* ─── BGM Panel ─────────────────────────────── */
+    .bgm-panel { padding: 24px 28px; border-bottom: 1px solid var(--border); }
+    .bgm-title { font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
+    .bgm-primary { background:var(--surface-2); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+    .bgm-track-name { font-family:'Playfair Display',serif; font-size:15px; color:var(--text-1); margin-bottom:6px; }
+    .bgm-style { font-size:13px; color:var(--text-2); margin-bottom:8px; line-height:1.5; }
+    .bgm-bpm { font-size:11px; color:var(--text-3); margin-bottom:6px; }
+    .bgm-search-pill {
+      display:inline-block; font-size:11px; color:var(--accent-light);
+      background:rgba(201,149,111,0.08); border:1px solid var(--accent-dim);
+      border-radius:6px; padding:5px 10px; font-family:'Inter',monospace;
+    }
+    .bgm-alts { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-bottom:16px; }
+    .bgm-alt-card { background:var(--surface-3); border-radius:8px; padding:12px 14px; }
+    .bgm-alt-track { font-size:12px; font-weight:500; color:var(--text-1); margin-bottom:4px; }
+    .bgm-alt-style { font-size:11px; color:var(--text-2); margin-bottom:5px; line-height:1.4; }
+    .bgm-alt-search { font-size:10px; color:var(--text-3); font-style:italic; }
+    .bgm-cut-title { font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-3); margin-bottom:10px; }
+    .bgm-cut-list { list-style:none; }
+    .bgm-cut-list li { font-size:12px; color:var(--text-2); padding:5px 0 5px 16px; position:relative; border-bottom:1px solid var(--border); line-height:1.5; }
+    .bgm-cut-list li:last-child { border-bottom:none; }
+    .bgm-cut-list li::before { content:"♪"; position:absolute; left:0; color:var(--accent); }
+
+    /* ─── Checklist ──────────────────────────────── */
+    .checklist-panel { padding: 24px 28px; }
+    .checklist-title {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+    }
+    @media (max-width: 700px) { .checklist-grid { grid-template-columns: 1fr; } }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.4;
+    }
+    .check-box {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-top: 1px;
+      background: var(--surface-3);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .check-box.checked {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .check-box.checked::after {
+      content: "✓";
+      font-size: 10px;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    /* ─── Benchmark Insights ─────────────────────── */
+    .insights-panel {
+      padding: 24px 28px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .insights-title {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .insight-chip {
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .chip-label { font-size: 10px; color: var(--text-3); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.1em; }
+    .chip-value { font-size: 14px; color: var(--text-1); font-weight: 500; }
+
+    /* ─── Download Bar ───────────────────────────── */
+    .download-bar {
+      display: none;
+      position: sticky;
+      bottom: 0;
+      background: rgba(17, 17, 17, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .download-info {
+      font-size: 13px;
+      color: var(--text-2);
+    }
+    .download-info strong { color: var(--text-1); }
+
+    .btn-download {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent-light);
+      border-radius: var(--radius);
+      padding: 10px 24px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-download:hover { background: var(--accent); color: #fff; }
+
+    /* ─── Misc ───────────────────────────────────── */
+    .spacer { height: 80px; }
+
+    .tag-chip {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: var(--surface-3);
+      color: var(--accent-light);
+      border: 1px solid var(--border);
+      margin: 2px 3px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── Header ────────────────────────────── -->
+<header class="header">
+  <div class="logo">
+    ✨ GLOW PLAN
+    <span>Beauty Shorts Planner</span>
+  </div>
+  <div class="header-badge">YouTube Shorts · All-time · View Count Sort</div>
+</header>
+
+<!-- ─── Hero / Search ────────────────────── -->
+<section class="hero">
+  <p class="hero-eyebrow">Powered by YouTube Trends + AI Writer</p>
+  <h1 class="hero-title">Your Next Viral Reel,<br><em>Planned in 30 Seconds.</em></h1>
+  <p class="hero-sub">Enter a beauty concept. We'll benchmark the top YouTube Shorts by view count and write you a complete content brief — script, cuts, BGM picks, and CapCut notes included.</p>
+
+  <form class="search-form" id="search-form">
+    <input
+      type="text"
+      class="search-input"
+      id="concept-input"
+      placeholder="e.g. PDRN gel mask in the car, glass skin routine, K-beauty haul..."
+      autocomplete="off"
+    />
+    <button type="submit" class="btn-analyze" id="analyze-btn">Analyze ✦</button>
+  </form>
+
+  <div class="search-hint">
+    Try:
+    <span class="hint-tag" onclick="setHint('PDRN gel mask skincare routine')">PDRN Gel Mask</span>
+    <span class="hint-tag" onclick="setHint('glass skin Korean skincare morning routine')">Glass Skin Routine</span>
+    <span class="hint-tag" onclick="setHint('snail mucin serum before after')">Snail Mucin Serum</span>
+    <span class="hint-tag" onclick="setHint('affordable retinol skincare routine drugstore')">Drugstore Retinol</span>
+  </div>
+</section>
+
+<!-- ─── Error Banner ─────────────────────── -->
+<div id="error-banner"></div>
+
+<!-- ─── Loading ──────────────────────────── -->
+<div id="loading">
+  <div class="loading-ring"></div>
+  <p style="color: var(--text-2); font-size: 15px; margin-bottom: 8px;">Analyzing beauty trends…</p>
+  <ul class="loading-steps" id="loading-steps">
+    <li id="step-1">🔍 Searching YouTube Shorts (last 90 days)</li>
+    <li id="step-2">📊 Filtering by view count</li>
+    <li id="step-3">📝 Extracting transcripts</li>
+    <li id="step-4">✍️ Writer Agent generating content brief</li>
+    <li id="step-5">✨ Preparing dashboard</li>
+  </ul>
+</div>
+
+<!-- ─── Results ───────────────────────────── -->
+<div id="results">
+
+  <!-- Benchmark Videos -->
+  <div class="section-header">
+    <p class="section-label">Benchmark Videos</p>
+    <div class="section-divider"></div>
+    <p style="font-size:11px;color:var(--text-3)" id="results-meta"></p>
+  </div>
+
+  <div class="video-grid" id="video-grid"></div>
+
+  <!-- Content Plan -->
+  <div class="section-header">
+    <p class="section-label">Content Brief</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="plan-section">
+    <div class="plan-card" id="plan-card"></div>
+  </div>
+
+</div>
+
+<!-- ─── Download Bar ─────────────────────── -->
+<div class="download-bar" id="download-bar">
+  <div class="download-info">
+    Brief ready · <strong id="brief-title-display"></strong>
+  </div>
+  <button class="btn-download" onclick="downloadHTML()">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 12L3 7l1.4-1.4L7 8.2V1h2v7.2l2.6-2.6L13 7l-5 5zm-5 2h10v2H3z"/></svg>
+    Download HTML
+  </button>
+</div>
+
+<div class="spacer"></div>
+
+<!-- ─── JavaScript ───────────────────────── -->
+<script>
+  let lastResult = null; // { videos, content_plan }
+
+  /* ─── Hint tags ─── */
+  function setHint(text) {
+    document.getElementById('concept-input').value = text;
+    document.getElementById('concept-input').focus();
+  }
+
+  /* ─── Loading state ─── */
+  let stepInterval = null;
+  function showLoading() {
+    const steps = ['step-1','step-2','step-3','step-4','step-5'];
+    steps.forEach(s => {
+      const el = document.getElementById(s);
+      el.className = '';
+    });
+    let i = 0;
+    document.getElementById('loading').style.display = 'block';
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('error-banner').style.display = 'none';
+    document.getElementById('download-bar').style.display = 'none';
+
+    if (stepInterval) clearInterval(stepInterval);
+    stepInterval = setInterval(() => {
+      if (i < steps.length) {
+        if (i > 0) document.getElementById(steps[i-1]).className = 'done';
+        document.getElementById(steps[i]).className = 'active';
+        i++;
+      }
+    }, 2200);
+  }
+
+  function hideLoading() {
+    if (stepInterval) clearInterval(stepInterval);
+    document.getElementById('loading').style.display = 'none';
+    ['step-1','step-2','step-3','step-4','step-5'].forEach(s => {
+      document.getElementById(s).className = 'done';
+    });
+  }
+
+  /* ─── Form submit ─── */
+  document.getElementById('search-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const concept = document.getElementById('concept-input').value.trim();
+    if (!concept) return;
+
+    document.getElementById('analyze-btn').disabled = true;
+    document.getElementById('analyze-btn').textContent = 'Analyzing…';
+    showLoading();
+
+    try {
+      const res = await fetch('/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ concept }),
+      });
+
+      const data = await res.json();
+      hideLoading();
+      document.getElementById('analyze-btn').disabled = false;
+      document.getElementById('analyze-btn').textContent = 'Analyze ✦';
+
+      if (data.error) {
+        showError(data.error);
+        return;
+      }
+
+      lastResult = data;
+      renderResults(data.videos, data.content_plan, concept);
+
+    } catch (err) {
+      hideLoading();
+      document.getElementById('analyze-btn').disabled = false;
+      document.getElementById('analyze-btn').textContent = 'Analyze ✦';
+      showError('Network error: ' + err.message);
+    }
+  });
+
+  function showError(msg) {
+    const el = document.getElementById('error-banner');
+    el.style.display = 'block';
+    el.innerHTML = `⚠️ <strong>Error:</strong> ${msg}`;
+  }
+
+  /* ─── Render video cards ─── */
+  function activateEmbed(videoId, wrapperEl) {
+    wrapperEl.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0" allowfullscreen allow="autoplay"></iframe>`;
+  }
+
+  function renderVideoCard(video, index) {
+    const rank = index + 1;
+    const hasTranscript = video.transcript && !video.transcript.startsWith('[');
+
+    return `
+    <div class="video-card">
+      <div class="video-rank">
+        <div class="rank-badge">#${rank}</div>
+        <span class="rank-label">Top by View Count</span>
+      </div>
+
+      <div class="video-embed-wrapper" id="embed-${video.id}">
+        <img
+          class="video-thumbnail-fallback"
+          src="${video.thumbnail}"
+          alt="${escHtml(video.title)}"
+          onerror="this.src='https://img.youtube.com/vi/${video.id}/hqdefault.jpg'"
+        />
+        <div class="play-overlay" onclick="activateEmbed('${video.id}', document.getElementById('embed-${video.id}'))">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-meta">
+        <div class="video-title">${escHtml(video.title)}</div>
+        <div class="video-stats">
+          <span class="stat stat-views">👁 ${video.view_count_display} views</span>
+          <span class="stat">📺 ${escHtml(video.channel)}</span>
+          <span class="stat">⏱ ${video.duration_display}</span>
+          <span class="stat">📅 ${video.upload_date_display}</span>
+        </div>
+      </div>
+
+      <div class="video-analysis">
+        <div class="analysis-label">Transcript Preview</div>
+        <p class="transcript-preview">${hasTranscript ? '"' + escHtml(video.transcript_preview) + '"' : '<em style="color:var(--text-3)">' + escHtml(video.transcript) + '</em>'}</p>
+      </div>
+
+      <div class="video-actions">
+        <button class="btn-sm" onclick="window.open('${video.url}','_blank')">Watch ↗</button>
+        <button class="btn-sm" onclick="window.open('${video.shorts_url}','_blank')">Shorts ↗</button>
+      </div>
+    </div>`;
+  }
+
+  /* ─── Render content plan ─── */
+  function renderPlan(plan) {
+    if (!plan) return '<p style="color:var(--text-3);padding:24px">No content plan generated.</p>';
+
+    const s = plan.strategy || {};
+    const hooks = plan.hooks || {};
+    const bm = plan.benchmark_analysis || {};
+    const sn = plan.shooting_notes || {};
+    const cuts = plan.cuts || [];
+    const checklist = plan.checklist || [];
+
+    /* Pills */
+    const pills = [s.hook_type, s.platform, s.duration, s.content_pillar]
+      .filter(Boolean)
+      .map(p => `<span class="pill">${escHtml(p)}</span>`)
+      .join('');
+
+    /* Benchmark chips */
+    const chipData = [
+      { label: 'Videos Analyzed', value: bm.videos_analyzed || 0 },
+      { label: 'Avg Duration Seen', value: bm.avg_duration_observed || '—' },
+      { label: 'Dominant Hook', value: bm.dominant_hook_style || '—' },
+    ];
+    const chips = chipData.map(c => `
+      <div class="insight-chip">
+        <div class="chip-label">${escHtml(c.label)}</div>
+        <div class="chip-value">${escHtml(String(c.value))}</div>
+      </div>`).join('');
+
+    const winningTags = (bm.winning_elements || [])
+      .map(w => `<span class="tag-chip">${escHtml(w)}</span>`).join('');
+
+    /* Hooks */
+    const hookA = hooks.hook_a || '—';
+    const hookB = hooks.hook_b || '—';
+    const hookAlt = hooks.hook_a_alt || '';
+
+    /* Cuts */
+    const cutsHtml = cuts.map(cut => `
+      <div class="cut">
+        <div class="cut-number-col">
+          <div class="cut-number">${cut.number}</div>
+          <div class="cut-timecode">${cut.timecode || ''}</div>
+        </div>
+        <div>
+          <div class="cut-label">${escHtml(cut.label || '')}</div>
+          <div class="cut-row">
+            <span class="cut-tag tag-visual">Visual</span>
+            <div class="cut-content">${escHtml(cut.visual || '')}</div>
+          </div>
+          <div class="cut-row">
+            <span class="cut-tag tag-audio">Audio</span>
+            <div class="cut-content audio-text">${escHtml(cut.audio || '')}</div>
+          </div>
+          <div class="cut-row">
+            <span class="cut-tag tag-edit">Edit</span>
+            <div class="cut-content">${escHtml(cut.edit || '')}</div>
+          </div>
+        </div>
+      </div>`).join('');
+
+    /* Shooting notes */
+    const propsList = (sn.props || []).map(p => `<li>${escHtml(p)}</li>`).join('');
+    const shotsList = (sn.key_shots || []).map(s => `<li>${escHtml(s)}</li>`).join('');
+    const capCutList = (sn.capcut_notes || []).map(n => `<li>${escHtml(n)}</li>`).join('');
+
+    /* Checklist */
+    const checkItems = checklist.map((item, i) => `
+      <div class="check-item">
+        <div class="check-box" id="chk-${i}" onclick="toggleCheck(${i})"></div>
+        <span>${escHtml(item)}</span>
+      </div>`).join('');
+
+    return `
+    <div class="plan-header">
+      <div>
+        <h2 class="plan-title">${escHtml(plan.english_title || plan.concept || 'Content Brief')}</h2>
+        <p class="plan-subtitle">Generated ${escHtml(plan.generated_at || '')} · Ready to shoot</p>
+      </div>
+      <div class="strategy-pills">${pills}</div>
+    </div>
+
+    <div class="insights-panel">
+      <div class="insights-title">📊 Benchmark Insights</div>
+      <div class="insights-grid">${chips}</div>
+      ${winningTags ? `<div style="margin-top:14px"><span style="font-size:11px;color:var(--text-3);margin-right:8px">Winning patterns:</span>${winningTags}</div>` : ''}
+    </div>
+
+    <div class="hooks-panel">
+      <div class="hook-box">
+        <div class="hook-type">Hook A — Impact Statement</div>
+        <p class="hook-text">${escHtml(hookA)}</p>
+        ${hookAlt ? `<p class="hook-text" style="margin-top:10px;font-size:12px;color:var(--text-2)">(Alt) ${escHtml(hookAlt)}</p>` : ''}
+      </div>
+      <div class="hook-box">
+        <div class="hook-type">Hook B — ASMR / Visual</div>
+        <p class="hook-text">${escHtml(hookB)}</p>
+      </div>
+    </div>
+
+    <div class="cuts-wrapper">
+      <div class="cuts-title">📝 Script — Cut by Cut</div>
+      ${cutsHtml}
+    </div>
+
+    <div class="shooting-panel">
+      <div class="shooting-col">
+        <div class="shooting-col-title">📋 Shooting Notes</div>
+        <div class="detail-row">
+          <span class="detail-label">Location</span>
+          <span class="detail-value">${escHtml(sn.location || '—')}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Lighting</span>
+          <span class="detail-value">${escHtml(sn.lighting || '—')}</span>
+        </div>
+        <div class="detail-row" style="margin-top:12px">
+          <span class="detail-label">Props</span>
+          <ul class="bullet-list" style="flex:1">${propsList}</ul>
+        </div>
+        <div class="detail-row" style="margin-top:12px">
+          <span class="detail-label">Key shots</span>
+          <ul class="bullet-list" style="flex:1">${shotsList}</ul>
+        </div>
+      </div>
+      <div class="shooting-col">
+        <div class="shooting-col-title">🎬 CapCut Notes</div>
+        <ul class="bullet-list">${capCutList}</ul>
+      </div>
+    </div>
+
+    ${renderBgmPanel(plan.bgm)}
+
+    <div class="checklist-panel">
+      <div class="checklist-title">✅ Pre-Publish Checklist</div>
+      <div class="checklist-grid">${checkItems}</div>
+    </div>`;
+  }
+
+  function toggleCheck(i) {
+    const el = document.getElementById('chk-' + i);
+    el.classList.toggle('checked');
+  }
+
+  /* ─── Main render ─── */
+  function renderResults(videos, plan, concept) {
+    document.getElementById('results').style.display = 'block';
+    document.getElementById('download-bar').style.display = 'flex';
+
+    const meta = videos.length > 0
+      ? `${videos.length} videos found · sorted by views · last 90 days`
+      : 'No recent results found — showing generated plan from style guide';
+    document.getElementById('results-meta').textContent = meta;
+
+    /* Video grid */
+    const grid = document.getElementById('video-grid');
+    if (videos.length > 0) {
+      grid.innerHTML = videos.map(renderVideoCard).join('');
+    } else {
+      grid.innerHTML = `
+        <div class="no-results-card" style="grid-column:1/-1">
+          <p style="font-size:20px;margin-bottom:12px">📭</p>
+          <p>No YouTube Shorts found in the last 90 days for this query.</p>
+          <p style="margin-top:8px;font-size:12px">The content brief below was generated from your style guide and general beauty trends.</p>
+        </div>`;
+    }
+
+    /* Content plan */
+    document.getElementById('plan-card').innerHTML = renderPlan(plan);
+
+    /* Download bar title */
+    document.getElementById('brief-title-display').textContent = plan?.english_title || concept;
+
+    /* Scroll to results */
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ─── BGM Panel Renderer ─── */
+  function renderBgmPanel(bgm) {
+    if (!bgm) return '';
+    const primary = bgm.primary || {};
+    const alts = bgm.alternative || bgm.alternatives || [];
+    const perCut = bgm.per_cut || [];
+
+    const altCards = alts.map(a => `
+      <div class="bgm-alt-card">
+        <div class="bgm-alt-track">🎵 ${escHtml(a.track || '')}</div>
+        <div class="bgm-alt-style">${escHtml(a.style || '')}</div>
+        <div class="bgm-alt-search">${escHtml(a.search || '')}</div>
+      </div>`).join('');
+
+    const cutItems = perCut.map(c => `<li>${escHtml(c)}</li>`).join('');
+
+    return `
+    <div class="bgm-panel">
+      <div class="bgm-title">🎵 BGM Recommendations</div>
+
+      <div class="bgm-primary">
+        <div class="bgm-track-name">🎵 ${escHtml(primary.track || '')}</div>
+        <div class="bgm-style">${escHtml(primary.style || '')}</div>
+        ${primary.bpm ? `<div class="bgm-bpm">BPM: ${escHtml(primary.bpm)}</div>` : ''}
+        <div class="bgm-search-pill">${escHtml(primary.search || '')}</div>
+      </div>
+
+      ${altCards ? `<div class="bgm-alts">${altCards}</div>` : ''}
+
+      ${cutItems ? `
+      <div class="bgm-cut-title">Per-Cut Volume Guide</div>
+      <ul class="bgm-cut-list">${cutItems}</ul>` : ''}
+    </div>`;
+  }
+
+  /* ─── HTML Escape ─── */
+  function escHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;')
+      .replace(/'/g,'&#39;');
+  }
+
+  /* ─── Download HTML ─── */
+  function downloadHTML() {
+    if (!lastResult) return;
+
+    const { videos, content_plan } = lastResult;
+    const plan = content_plan || {};
+    const now = new Date().toLocaleString();
+
+    const videoSections = (videos || []).map((v, i) => `
+      <div class="video-card">
+        <h3>#${i+1} ${escHtml(v.title)}</h3>
+        <p><strong>Channel:</strong> ${escHtml(v.channel)} &nbsp;·&nbsp; <strong>Views:</strong> ${escHtml(v.view_count_display)} &nbsp;·&nbsp; <strong>Date:</strong> ${escHtml(v.upload_date_display)}</p>
+        <p><strong>URL:</strong> <a href="${escHtml(v.url)}">${escHtml(v.url)}</a></p>
+        <img src="${escHtml(v.thumbnail)}" alt="${escHtml(v.title)}" style="max-width:320px;border-radius:8px;margin:10px 0" />
+        <h4>Transcript Preview</h4>
+        <p><em>${escHtml(v.transcript_preview)}</em></p>
+      </div>`).join('\n');
+
+    const cuts = (plan.cuts || []).map(cut => `
+      <div class="cut">
+        <h4>CUT ${cut.number} — ${escHtml(cut.label)} | ${escHtml(cut.timecode)}</h4>
+        <p><strong>[Visual]</strong> ${escHtml(cut.visual)}</p>
+        <p><strong>[Audio]</strong> <em>${escHtml(cut.audio)}</em></p>
+        <p><strong>[Edit]</strong> ${escHtml(cut.edit)}</p>
+      </div>`).join('\n');
+
+    const checklist = (plan.checklist || []).map(item =>
+      `<li>${escHtml(item)}</li>`).join('\n');
+
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Beauty Brief — ${escHtml(plan.english_title || plan.concept || '')}</title>
+<style>
+  body{font-family:'Georgia',serif;max-width:860px;margin:40px auto;padding:0 24px;color:#1a1a1a;line-height:1.7;background:#faf9f7}
+  h1{color:#8B4513;border-bottom:2px solid #e0c8b0;padding-bottom:12px}
+  h2{color:#6B3410;margin-top:40px;border-left:4px solid #C9956F;padding-left:12px}
+  h3{color:#333;margin-top:24px}
+  h4{color:#8B4513;margin:16px 0 6px;text-transform:uppercase;font-size:12px;letter-spacing:0.1em}
+  .meta{color:#888;font-size:13px;margin-bottom:32px}
+  .video-card{background:#fff;border:1px solid #e0d8d0;border-radius:10px;padding:20px;margin-bottom:20px}
+  .cut{border-left:3px solid #C9956F;padding:12px 16px;margin-bottom:16px;background:#fff8f5;border-radius:0 8px 8px 0}
+  .hook-box{background:#fff8f5;border-radius:8px;padding:16px;margin:12px 0}
+  ul{padding-left:20px} li{margin:6px 0}
+  em{color:#5a4a3a}
+  a{color:#8B4513}
+  .strategy{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .pill{background:#f0e8e0;padding:4px 12px;border-radius:20px;font-size:13px;color:#6B3410}
+  @media print{body{max-width:100%;padding:0}}
+</style>
+</head>
+<body>
+<h1>✨ Content Brief: ${escHtml(plan.english_title || plan.concept || '')}</h1>
+<p class="meta">Generated by GLOW PLAN · ${now}</p>
+
+<h2>Strategy</h2>
+<div class="strategy">
+  <span class="pill">Hook: ${escHtml((plan.strategy || {}).hook_type || '')}</span>
+  <span class="pill">Platform: ${escHtml((plan.strategy || {}).platform || '')}</span>
+  <span class="pill">Duration: ${escHtml((plan.strategy || {}).duration || '')}</span>
+  <span class="pill">Setting: ${escHtml((plan.strategy || {}).setting || '')}</span>
+</div>
+
+<h2>Hook Options</h2>
+<div class="hook-box">
+  <h4>Hook A — Impact Statement</h4>
+  <p><em>${escHtml((plan.hooks || {}).hook_a || '')}</em></p>
+</div>
+<div class="hook-box">
+  <h4>Hook B — ASMR/Visual</h4>
+  <p><em>${escHtml((plan.hooks || {}).hook_b || '')}</em></p>
+</div>
+
+<h2>Script — Cut by Cut</h2>
+${cuts}
+
+<h2>Shooting Notes</h2>
+<p><strong>Location:</strong> ${escHtml(((plan.shooting_notes || {}).location || ''))}</p>
+<p><strong>Lighting:</strong> ${escHtml(((plan.shooting_notes || {}).lighting || ''))}</p>
+<h4>Props</h4>
+<ul>${((plan.shooting_notes || {}).props || []).map(p => `<li>${escHtml(p)}</li>`).join('')}</ul>
+<h4>CapCut Notes</h4>
+<ul>${((plan.shooting_notes || {}).capcut_notes || []).map(n => `<li>${escHtml(n)}</li>`).join('')}</ul>
+
+<h2>Pre-Publish Checklist</h2>
+<ul>${checklist}</ul>
+
+<h2>Benchmark Videos (${(videos || []).length} found)</h2>
+${videoSections}
+
+<hr style="margin-top:48px;border:1px solid #e0d8d0">
+<p style="color:#aaa;font-size:12px;text-align:center">GLOW PLAN · Beauty Shorts Planner · ${now}</p>
+</body></html>`;
+
+    fetch('/download', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        html,
+        filename: `beauty_brief_${Date.now()}.html`,
+      }),
+    }).then(res => res.blob()).then(blob => {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `beauty_brief_${Date.now()}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  }
+</script>
+</body>
+</html>
